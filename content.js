@@ -654,7 +654,7 @@ function update() {
           trackedKK.set(a, kb);
         }
         const kx = Math.round(r.left - o.left + 6);
-        const ky = Math.round(r.bottom - o.top - 26);
+        const ky = Math.round(r.bottom - o.top - 30);
         if (kb._x !== kx) { kb.style.left = kx + "px"; kb._x = kx; }
         if (kb._y !== ky) { kb.style.top = ky + "px"; kb._y = ky; }
         seenKK.add(a);
@@ -669,8 +669,8 @@ function update() {
           ov.appendChild(tb);
           trackedTG.set(a, tb);
         }
-        const tx = Math.round(r.left - o.left + 6 + (href ? 34 : 0));
-        const ty = Math.round(r.bottom - o.top - 26);
+        const tx = Math.round(r.left - o.left + 6 + (href ? 30 : 0));
+        const ty = Math.round(r.bottom - o.top - 30);
         if (tb._x !== tx) { tb.style.left = tx + "px"; tb._x = tx; }
         if (tb._y !== ty) { tb.style.top = ty + "px"; tb._y = ty; }
         seenTG.add(a);

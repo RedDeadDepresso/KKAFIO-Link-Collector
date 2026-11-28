@@ -93,6 +93,17 @@ const KK = (() => {
     return id && st.tgPosts.has(String(id)) ? tgHref(st.tgPosts.get(String(id))) : null;
   }
 
+  // Site icons (icons/sites/*.png) replace the text labels
+  const ICONS = { KK: "koikatsucards", Bepis: "bepis", Pawchive: "pawchive", Telegram: "telegram", TG: "telegram", KKnow: "kknow" };
+  function siteIcon(tag, alt) {
+    const img = document.createElement("img");
+    img.className = "kk-icon";
+    img.alt = alt || tag;
+    img.draggable = false;
+    img.src = chrome.runtime.getURL("icons/sites/" + (ICONS[tag] || "koikatsucards") + ".png");
+    return img;
+  }
+
   function makeBadge(href) {
     const a = document.createElement("a");
     a._lc = true;
@@ -102,7 +113,7 @@ const KK = (() => {
     a.target = "_blank";
     a.rel = "noopener noreferrer";
     a.title = "koikatsucards.com";
-    a.textContent = "KK";
+    a.appendChild(siteIcon("KK", "KK"));
     return a;
   }
 
@@ -110,7 +121,7 @@ const KK = (() => {
     const a = makeBadge(href);
     a.classList.add("kk-badge-tg");
     a.title = t("kkTgBadge");
-    a.textContent = "TG";
+    a.replaceChildren(siteIcon("TG", "TG"));
     bindTelegram(a, { url: href });
     return a;
   }
@@ -153,9 +164,7 @@ const KK = (() => {
     a.target = "_blank";
     a.rel = "noopener noreferrer";
     a.title = title;
-    const tg = document.createElement("span");
-    tg.className = "kk-tag";
-    tg.textContent = tag;
+    const tg = siteIcon(tag);
     const nm = document.createElement("span");
     nm.className = "kk-name";
     nm.textContent = text;

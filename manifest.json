@@ -212,5 +212,15 @@
         "path": "redirect-rules.json"
       }
     ]
-  }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "icons/sites/*.png"
+      ],
+      "matches": [
+        "*://*.pixiv.net/*"
+      ]
+    }
+  ]
 }
