@@ -196,7 +196,9 @@ api.contextMenus.onClicked.addListener(async (info, tab) => {
   }
 
   // Base64-encoded links in the highlighted text (single or nested encoding)
-  if (info.selectionText) found.push(...decodeBase64Urls(info.selectionText));
+  // Kept in a separate list: decoded links on sites KKAFIO doesn't support are opened in a new tab.
+  const decoded = info.selectionText ? decodeBase64Urls(info.selectionText) : [];
+  found.push(...decoded);
 
   // right-clicked element (button, div with onclick/data-href, ...) when nothing is highlighted
   if (!info.selectionText) {
@@ -214,6 +216,25 @@ api.contextMenus.onClicked.addListener(async (info, tab) => {
       .map((u) => u.replace(/[.,;:!?)\]}>]+$/, ""));
   }
 
+  // Decoded Base64 links that are NOT on a supported domain: open them in new tabs
+  // (http/https only; capped so a big selection can't flood the browser).
+  const MAX_DECODED_TABS = 10;
+  const unsupported = [...new Set(decoded.map(unwrapJump))]
+    .filter((u) => /^https?:\/\//i.test(u) && !isAllowed(u))
+    .slice(0, MAX_DECODED_TABS);
+  for (let i = 0; i < unsupported.length; i++) {
+    try {
+      await api.tabs.create({
+        url: unsupported[i],
+        active: i === 0, // first one is focused, the rest open in the background
+        index: tab.index + 1 + i,
+        openerTabId: tab.id,
+      });
+    } catch (e) {
+      console.error("KKAFIO: could not open decoded link", e);
+    }
+  }
+
   found = [...new Set(found.map(unwrapJump))].filter(isAllowed);
 
   const { links = [] } = await api.storage.local.get({ links: [] });
@@ -228,6 +249,7 @@ api.contextMenus.onClicked.addListener(async (info, tab) => {
   await api.storage.local.set({ links });
 
   if (added) flashBadge("+" + added, "#22c55e");
+  else if (unsupported.length && !found.length) flashBadge("\u2197" + unsupported.length, "#3b82f6"); // opened in new tab(s)
   else flashBadge(found.length ? (api.i18n.getMessage("badgeDup") || "dup") : "0", "#888888"); // "0" = no links from allowed sites
 });
 

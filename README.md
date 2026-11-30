@@ -13,7 +13,7 @@ See [CHANGELOG.md](CHANGELOG.md) for version history.
 - **Popup list** of collected links with *Copy all*, *Copy & clear*, *Clear* and per-link remove.
 - **Right-click extraction**: highlight text or right-click a hyperlink and choose *Extract links with KKAFIO Link Collector*. It reads real `<a href>` links and plain-text URLs.
   - **Pixiv redirect links are unwrapped**: `pixiv.net/jump.php?<encoded url>` links are converted back to the real URL, so a link in a description or hyperlink is saved once, not as both the wrapper and the real link.
-  - **Base64-encoded links are decoded**: highlight text such as `aHR0cHM6Ly9nb2ZpbGUuaW8vZC9qcFB3QkRoWA==` (also double-encoded) and it is saved as the decoded URL, if the domain is allowed.
+  - **Base64-encoded links are decoded**: highlight text such as `aHR0cHM6Ly9nb2ZpbGUuaW8vZC9qcFB3QkRoWA==` (also double-encoded) and it is saved as the decoded URL, if the domain is allowed. Decoded links on domains KKAFIO doesn't support are opened in a new tab instead (up to 10 at a time; the toolbar badge briefly shows `↗N`).
   - **Links inside buttons and other elements**: URLs in attributes such as `onclick="window.open('…')"` or `data-href` are found when the element is part of your selection.
   - **Right-click a button directly** (no highlighting needed) on `kknow.cc`.
 - **Duplicates are skipped** automatically.
