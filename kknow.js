@@ -7,6 +7,11 @@
 (() => {
   const CHAT = /^[A-Za-z][A-Za-z0-9_]{3,31}$/; // the file comes from the network: validate it
   const MARK = "kkafioTg";
+  // The Telegram channel mirrors only the card sharing request thread (thread 6); post ids from
+  // any other thread must never get a button.
+  const THREAD_ID = "6";
+  const THREAD_LINK = new RegExp("/threads/[^/?#]*\\." + THREAD_ID + "(?:/|$)");
+  const inThread = () => document.documentElement.getAttribute("data-content-key") === "thread-" + THREAD_ID;
 
   let chat = "";
   let posts = new Map(); // post id (string) -> message id (string)
@@ -83,7 +88,7 @@
   function process() {
     timer = 0;
     if (!ready || !posts.size) return;
-    const articles = document.querySelectorAll('article.message[data-content^="post-"]');
+    const articles = inThread() ? document.querySelectorAll('article.message[data-content^="post-"]') : [];
     for (const art of articles) {
       if (art.dataset[MARK]) continue;
       const id = art.getAttribute("data-content").slice(5);
@@ -102,6 +107,7 @@
       const list = row.querySelector(".contentRow-minor .listInline");
       if (!link || !list) continue; // not a post result, or not fully rendered
       row.dataset[MARK] = "1";
+      if (!THREAD_LINK.test(link.getAttribute("href") || "")) continue; // a post of another thread
       const m = (link.getAttribute("href") || "").match(/post-(\d+)|\/posts\/(\d+)/);
       const id = m && (m[1] || m[2]);
       const msg = id && posts.get(id);
