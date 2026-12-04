@@ -73,5 +73,8 @@
   },
   "passwordCopyTitle": {
     "message": "Нажмите, чтобы скопировать"
+  },
+  "kknowTgButton": {
+    "message": "Открыть этот пост в Telegram"
   }
 }

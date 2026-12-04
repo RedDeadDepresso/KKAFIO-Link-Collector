@@ -73,5 +73,8 @@
   },
   "passwordCopyTitle": {
     "message": "點擊複製"
+  },
+  "kknowTgButton": {
+    "message": "在 Telegram 中開啟此貼文"
   }
 }

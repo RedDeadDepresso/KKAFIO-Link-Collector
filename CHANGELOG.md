@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- kknow.cc: posts (and search results) that are also in the kknow Telegram channel get a **Telegram** button in the post header that opens the message in Telegram Web (needs the new `telegram.kknow` section of `lookup.json`).
 - Pixiv thumbnails: **KK** badge for posts on koikatsucards.com, and **TG** badge for posts seen in a Telegram chat.
 - Pixiv artwork and artist pages: chips linking to the artist's koikatsucards.com, Bepis and Pawchive pages, and to the Telegram message where the post or artist was seen (when known).
 - Pixiv artwork and artist pages: **Telegram** and **KKnow** search chips (post link on artwork pages, artist name on artist pages).

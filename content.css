@@ -126,3 +126,9 @@
   top: auto; bottom: 100%; left: auto; right: 0; align-items: flex-end;
   padding: 0 0 6px 0;
 }
+
+/* kknow.cc: Telegram button on posts that are in the kknow Telegram channel (see kknow.js) */
+.kkafio-tg-btn { display: inline-flex; align-items: center; }
+.kkafio-tg-icon { display: block; width: 16px; height: 16px; object-fit: contain; border-radius: 3px; }
+.kkafio-tg-btn:hover .kkafio-tg-icon { filter: brightness(1.2); }
+.kkafio-tg-result .kkafio-tg-icon { display: inline-block; vertical-align: -3px; }

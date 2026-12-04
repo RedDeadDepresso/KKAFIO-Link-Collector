@@ -154,6 +154,20 @@
     },
     {
       "matches": [
+        "*://kknow.cc/*",
+        "*://*.kknow.cc/*"
+      ],
+      "js": [
+        "i18n.js",
+        "kknow.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
         "*://web.telegram.org/*"
       ],
       "js": [
@@ -219,7 +233,9 @@
         "icons/sites/*.png"
       ],
       "matches": [
-        "*://*.pixiv.net/*"
+        "*://*.pixiv.net/*",
+        "*://kknow.cc/*",
+        "*://*.kknow.cc/*"
       ]
     }
   ]

@@ -21,6 +21,7 @@ const KKAFIO_FALLBACK = {
   "kkTgUser": "Artist in chat",
   "kkTgBadge": "Seen in a Telegram chat",
   "kkTelegram": "Search",
+  "kknowTgButton": "Open this post in Telegram",
   "passwordBtnTitle": "Archive password (click to copy)",
   "passwordFloat": "Password",
   "passwordCopyTitle": "Click to copy"

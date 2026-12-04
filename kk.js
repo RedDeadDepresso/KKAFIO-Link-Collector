@@ -10,6 +10,7 @@
 //   telegram (optional): { posts: { pixiv post id: path }, users: { pixiv user id: path } }
 //            where path is the t.me link path of the first Telegram message that links it:
 //            "name/123", "c/1234567890/123" or, in a forum topic, "name/42/123"
+//   telegram.kknow (optional, read by kknow.js on kknow.cc): { chat, posts: { kknow post id: message id } }
 const KK = (() => {
   const DEFAULT_URLS = {
     post: "https://koikatsucards.com/contents/pixiv-{id}",
